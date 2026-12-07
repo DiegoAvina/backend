@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureActivePanelUser;
 use App\Http\Middleware\VerifyServiceKey;
 use App\Http\Responses\ApiResponse;
 use Illuminate\Foundation\Application;
@@ -18,6 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'service.key' => VerifyServiceKey::class,
+            'panel.user' => EnsureActivePanelUser::class,
         ]);
 
         // La llave de servicio se verifica antes del rate limiting para que el

@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Api\V1\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Api\V1\Admin\SiteModeController as AdminSiteModeController;
 use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ContactMessageController;
@@ -19,6 +23,8 @@ use Illuminate\Support\Facades\Route;
 |
 | - Lectura pública: sin autenticación, solo contenido publicado.
 | - Escritura: solo el servidor de Next.js, con llave de servicio.
+| - Admin (`/v1/admin`): app móvil del panel, con token Sanctum de un usuario
+|   activo con rol; cada acción pasa por las mismas policies del panel web.
 */
 
 Route::pattern('slug', '[a-z0-9]+(?:-[a-z0-9]+)*');
@@ -51,5 +57,25 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('quote-requests', [QuoteRequestController::class, 'store'])->name('quote-requests.store');
         Route::post('demo-requests', [DemoRequestController::class, 'store'])->name('demo-requests.store');
         Route::post('diagnostic-requests', [DiagnosticRequestController::class, 'store'])->name('diagnostic-requests.store');
+    });
+
+    Route::prefix('admin')->name('admin.')->group(function (): void {
+        Route::post('auth/token', [AdminAuthController::class, 'store'])
+            ->middleware('throttle:admin-login')
+            ->name('auth.token.store');
+
+        Route::middleware(['auth:sanctum', 'panel.user', 'throttle:admin-api'])->group(function (): void {
+            Route::get('me', [AdminAuthController::class, 'show'])->name('me');
+            Route::delete('auth/token', [AdminAuthController::class, 'destroy'])->name('auth.token.destroy');
+
+            Route::get('dashboard', AdminDashboardController::class)->name('dashboard');
+
+            Route::get('leads', [AdminLeadController::class, 'index'])->name('leads.index');
+            Route::get('leads/{lead}', [AdminLeadController::class, 'show'])->whereNumber('lead')->name('leads.show');
+            Route::patch('leads/{lead}/status', [AdminLeadController::class, 'updateStatus'])->whereNumber('lead')->name('leads.status');
+            Route::post('leads/{lead}/notes', [AdminLeadController::class, 'storeNote'])->whereNumber('lead')->name('leads.notes.store');
+
+            Route::patch('site-mode', [AdminSiteModeController::class, 'update'])->name('site-mode.update');
+        });
     });
 });

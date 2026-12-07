@@ -1,6 +1,7 @@
 [
   {
     "slug": "desarrollo-software",
+    "image": "services/desarrollo-software.png",
     "name": "Desarrollo de software a medida",
     "summary": "Sistemas diseñados alrededor de tu operación, no al revés. Desde herramientas internas hasta plataformas empresariales completas.",
     "group": "software",
@@ -41,6 +42,7 @@
   },
   {
     "slug": "desarrollo-web",
+    "image": "services/desarrollo-web.png",
     "name": "Desarrollo web",
     "summary": "Sitios y aplicaciones web rápidos, seguros y optimizados para buscadores, pensados para generar oportunidades comerciales.",
     "group": "software",
@@ -81,6 +83,7 @@
   },
   {
     "slug": "aplicaciones-moviles",
+    "image": "services/aplicaciones-moviles.png",
     "name": "Aplicaciones móviles",
     "summary": "Apps para iOS y Android que acercan tus procesos a equipos en campo, clientes y proveedores.",
     "group": "software",
@@ -121,6 +124,7 @@
   },
   {
     "slug": "ecommerce",
+    "image": "services/ecommerce.png",
     "name": "Comercio electrónico",
     "summary": "Tiendas en línea integradas con tu inventario, facturación y logística para vender sin fricción.",
     "group": "software",
@@ -161,6 +165,7 @@
   },
   {
     "slug": "inteligencia-artificial",
+    "image": "services/inteligencia-artificial.png",
     "name": "Inteligencia artificial aplicada",
     "summary": "Asistentes, clasificación de documentos y análisis predictivo aplicados a problemas concretos de tu negocio.",
     "group": "automation_ai",
@@ -201,6 +206,7 @@
   },
   {
     "slug": "infraestructura",
+    "image": "services/infraestructura.png",
     "name": "Infraestructura y redes",
     "summary": "Servidores, nube, redes y respaldos administrados para que tu operación no se detenga.",
     "group": "infrastructure",
@@ -241,6 +247,7 @@
   },
   {
     "slug": "ciberseguridad",
+    "image": "services/ciberseguridad.png",
     "name": "Ciberseguridad",
     "summary": "Evaluación de riesgos, control de accesos y protección de la información crítica de tu empresa.",
     "group": "infrastructure",
@@ -281,6 +288,7 @@
   },
   {
     "slug": "soporte-it",
+    "image": "services/soporte-it.png",
     "name": "Soporte y mantenimiento IT",
     "summary": "Atención técnica continua, monitoreo y mantenimiento preventivo con tiempos de respuesta definidos.",
     "group": "infrastructure",

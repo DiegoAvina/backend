@@ -1,6 +1,7 @@
 [
   {
     "slug": "inventarios",
+    "image": "products/inventarios.png",
     "name": "Gestión de inventarios",
     "category": "Operaciones",
     "tagline": "Existencias claras en todos tus almacenes.",
@@ -41,6 +42,7 @@
   },
   {
     "slug": "asistencia-personal",
+    "image": "products/asistencia-personal.png",
     "name": "Asistencia y personal",
     "category": "Recursos humanos",
     "tagline": "Registro de asistencia sin hojas de cálculo.",
@@ -81,6 +83,7 @@
   },
   {
     "slug": "mantenimiento",
+    "image": "products/mantenimiento.png",
     "name": "Gestión de mantenimiento",
     "category": "Operaciones",
     "tagline": "Mantenimiento preventivo, no reactivo.",
@@ -121,6 +124,7 @@
   },
   {
     "slug": "gestion-documental",
+    "image": "products/gestion-documental.png",
     "name": "Gestión documental",
     "category": "Administración",
     "tagline": "Documentos y aprobaciones en un solo flujo.",
@@ -161,6 +165,7 @@
   },
   {
     "slug": "crm",
+    "image": "products/crm.png",
     "name": "CRM comercial",
     "category": "Ventas",
     "tagline": "Cada oportunidad, con seguimiento.",
@@ -200,6 +205,7 @@
   },
   {
     "slug": "control-gastos",
+    "image": "products/control-gastos.png",
     "name": "Control de gastos",
     "category": "Finanzas",
     "tagline": "Gastos comprobados y autorizados a tiempo.",
@@ -239,6 +245,7 @@
   },
   {
     "slug": "proveedores",
+    "image": "products/proveedores.png",
     "name": "Gestión de proveedores",
     "category": "Compras",
     "tagline": "Proveedores evaluados y documentados.",
@@ -278,6 +285,7 @@
   },
   {
     "slug": "ordenes-trabajo",
+    "image": "products/ordenes-trabajo.png",
     "name": "Órdenes de trabajo",
     "category": "Operaciones",
     "tagline": "Del levantamiento al cierre, sin perder el hilo.",

@@ -87,6 +87,14 @@ class AppServiceProvider extends ServiceProvider
             (int) config('services.frontend.content_rate_limit', 300),
         )->by('content:'.$request->ip()));
 
+        // App móvil del panel: frena fuerza bruta por IP y por cuenta.
+        RateLimiter::for('admin-login', fn (Request $request): array => [
+            Limit::perMinute(5)->by('admin-login:ip:'.$request->ip()),
+            Limit::perHour(20)->by('admin-login:email:'.hash('sha256', mb_strtolower((string) $request->input('email', '')))),
+        ]);
+
+        RateLimiter::for('admin-api', fn (Request $request): Limit => Limit::perMinute(120)->by('admin-api:'.$request->user()?->getAuthIdentifier()));
+
         RateLimiter::for('lead-submissions', function (Request $request): array {
             $ip = (string) ($request->attributes->get(VerifyServiceKey::CLIENT_IP) ?? $request->ip());
             $email = mb_strtolower(trim((string) $request->input('email', '')));

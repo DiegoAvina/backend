@@ -67,6 +67,10 @@ class ContentSeeder extends Seeder
                 'sort_order' => $position,
             ]);
 
+            if (blank($product->image) && filled($item['image'] ?? null)) {
+                $product->update(['image' => $item['image']]);
+            }
+
             $ids[$product->slug] = $product->id;
         }
 
@@ -96,6 +100,10 @@ class ContentSeeder extends Seeder
                 'sort_order' => $position,
             ]);
 
+            if (blank($service->image) && filled($item['image'] ?? null)) {
+                $service->update(['image' => $item['image']]);
+            }
+
             $ids[$service->slug] = $service->id;
         }
 
@@ -122,6 +130,10 @@ class ContentSeeder extends Seeder
                 'sort_order' => $position,
             ]);
 
+            if (blank($solution->image) && filled($item['image'] ?? null)) {
+                $solution->update(['image' => $item['image']]);
+            }
+
             $solution->services()->syncWithoutDetaching($this->pivot($item['relatedServices'] ?? [], $services, 'servicio'));
             $solution->products()->syncWithoutDetaching($this->pivot($item['relatedProducts'] ?? [], $products, 'producto'));
         }
@@ -144,6 +156,10 @@ class ContentSeeder extends Seeder
                 'is_published' => true,
                 'sort_order' => $position,
             ]);
+
+            if (blank($industry->image) && filled($item['image'] ?? null)) {
+                $industry->update(['image' => $item['image']]);
+            }
 
             $industry->services()->syncWithoutDetaching($this->pivot($item['relatedServices'] ?? [], $services, 'servicio'));
             $industry->products()->syncWithoutDetaching($this->pivot($item['relatedProducts'] ?? [], $products, 'producto'));

@@ -1,6 +1,7 @@
 [
   {
     "slug": "automatizacion",
+    "image": "solutions/automatizacion.png",
     "name": "Automatización de procesos",
     "headline": "Que el trabajo repetitivo se haga solo.",
     "summary": "Identificamos las tareas manuales que más tiempo consumen y las convertimos en flujos automáticos, con reglas claras, notificaciones y registro de cada paso.",
@@ -47,6 +48,7 @@
   },
   {
     "slug": "digitalizacion",
+    "image": "solutions/digitalizacion.png",
     "name": "Digitalización empresarial",
     "headline": "Del papel y las hojas de cálculo a sistemas confiables.",
     "summary": "Convertimos formatos en papel, archivos sueltos y hojas de cálculo críticas en sistemas centralizados, seguros y accesibles desde cualquier lugar.",
@@ -93,6 +95,7 @@
   },
   {
     "slug": "integraciones",
+    "image": "solutions/integraciones.png",
     "name": "Integración de sistemas",
     "headline": "Sistemas que comparten información sin recapturas.",
     "summary": "Conectamos tu ERP, CRM, tienda en línea, facturación y sistemas internos mediante APIs para que la información fluya automáticamente entre ellos.",
@@ -139,6 +142,7 @@
   },
   {
     "slug": "inteligencia-empresarial",
+    "image": "solutions/inteligencia-empresarial.png",
     "name": "Inteligencia empresarial",
     "headline": "Indicadores claros para decidir con datos.",
     "summary": "Consolidamos la información de tus sistemas en tableros e indicadores actualizados, para que la dirección y cada área conozcan el estado real de la operación.",

@@ -1,6 +1,7 @@
 [
   {
     "slug": "manufactura",
+    "image": "industries/manufactura.png",
     "name": "Manufactura",
     "summary": "Visibilidad de producción, mantenimiento de equipos y control de materiales.",
     "challenges": [
@@ -28,6 +29,7 @@
   },
   {
     "slug": "comercio",
+    "image": "industries/comercio.png",
     "name": "Comercio",
     "summary": "Ventas, inventario y canales digitales conectados en una sola operación.",
     "challenges": [
@@ -55,6 +57,7 @@
   },
   {
     "slug": "distribucion-logistica",
+    "image": "industries/distribucion-logistica.png",
     "name": "Distribución y logística",
     "summary": "Seguimiento de pedidos, rutas y almacenes con información confiable.",
     "challenges": [
@@ -82,6 +85,7 @@
   },
   {
     "slug": "servicios-profesionales",
+    "image": "industries/servicios-profesionales.png",
     "name": "Servicios profesionales",
     "summary": "Gestión de proyectos, clientes y documentos sin depender del correo.",
     "challenges": [
