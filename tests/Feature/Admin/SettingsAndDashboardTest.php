@@ -16,6 +16,7 @@ use App\Filament\Widgets\LeadStatusChart;
 use App\Filament\Widgets\PendingLeadsWidget;
 use App\Filament\Widgets\RecentActivityWidget;
 use App\Filament\Widgets\RequestsByTypeChart;
+use App\Filament\Widgets\WelcomeWidget;
 use App\Jobs\RevalidateFrontendContent;
 use App\Models\Article;
 use App\Models\AuditLog;
@@ -206,6 +207,68 @@ describe('dashboard', function () {
             ->and(array_key_last($series))->toBe(now()->format('Y-m'));
     });
 
+    it('groups any model per month for the stat sparklines', function () {
+        QuoteRequest::factory()->create(['created_at' => now()->subMonth()]);
+        QuoteRequest::factory()->count(3)->create();
+
+        expect(array_values(app(DashboardMetrics::class)->monthlySeries(QuoteRequest::class, 2)))->toBe([1, 3]);
+    });
+
+    it('greets according to the time of day', function (int $hour, string $greeting) {
+        expect(WelcomeWidget::greetingFor($hour))->toBe($greeting);
+    })->with([
+        [5, 'Buenos días'],
+        [11, 'Buenos días'],
+        [12, 'Buenas tardes'],
+        [18, 'Buenas tardes'],
+        [19, 'Buenas noches'],
+        [2, 'Buenas noches'],
+    ]);
+
+    it('welcomes the user with pending leads and only the shortcuts they can use', function () {
+        actingAsRole(UserRole::Sales, ['name' => 'Ana López']);
+        Lead::factory()->count(2)->create();
+
+        Livewire::test(WelcomeWidget::class)
+            ->assertSee('Ana')
+            ->assertSee('2 prospectos nuevos')
+            ->assertSee('Prospectos')
+            ->assertDontSee('Nuevo artículo')
+            ->assertDontSee('Configuración');
+    });
+
+    it('hides commercial figures from roles without the commercial dashboard', function () {
+        actingAsRole(UserRole::Editor);
+        Lead::factory()->create();
+
+        Livewire::test(WelcomeWidget::class)
+            ->assertDontSee('prospecto nuevo')
+            ->assertSee('Nuevo artículo');
+    });
+
+    it('shows the site mode card and account actions in the sidebar', function () {
+        (new SettingsSeeder)->run();
+        $user = actingAsRole(UserRole::Admin, ['name' => 'Ana López']);
+
+        $this->get('/admin')->assertOk()
+            ->assertSee('adm-site-status--success', false)
+            ->assertSee($user->email)
+            ->assertSee('Administrador')
+            ->assertSee('Cerrar sesión');
+
+        app(SiteSettings::class)->update(['site_mode' => SiteMode::Maintenance->value]);
+
+        $this->get('/admin')->assertOk()
+            ->assertSee('adm-site-status--warning', false)
+            ->assertSee('En mantenimiento');
+    });
+
+    it('hides the site mode shortcut from roles that cannot manage settings', function () {
+        actingAsRole(UserRole::Sales);
+
+        $this->get('/admin')->assertOk()->assertSee('Sitio público')->assertDontSee('Cambiar modo');
+    });
+
     it('lists requests that need follow-up', function () {
         $stale = QuoteRequest::factory()->create(['created_at' => now()->subDays(5), 'updated_at' => now()->subDays(5)]);
         $fresh = QuoteRequest::factory()->create();
@@ -258,4 +321,5 @@ it('renders every dashboard widget with real data', function (string $widget) {
     FollowUpWidget::class,
     PendingLeadsWidget::class,
     RecentActivityWidget::class,
+    WelcomeWidget::class,
 ]);

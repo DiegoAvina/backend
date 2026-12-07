@@ -29,9 +29,21 @@ class ContentStatsOverview extends StatsOverviewWidget
         $kpis = app(DashboardMetrics::class)->contentKpis();
 
         return [
-            Stat::make('Productos publicados', $kpis['published_products'])->icon(Heroicon::OutlinedCube),
-            Stat::make('Artículos publicados', $kpis['published_articles'])->icon(Heroicon::OutlinedNewspaper),
-            Stat::make('Artículos en borrador', $kpis['draft_articles'])->color('gray')->icon(Heroicon::OutlinedPencilSquare),
+            Stat::make('Productos publicados', $kpis['published_products'])
+                ->description('Visibles en el sitio')
+                ->descriptionIcon(Heroicon::GlobeAlt)
+                ->color('primary')
+                ->icon(Heroicon::OutlinedCube),
+            Stat::make('Artículos publicados', $kpis['published_articles'])
+                ->description('Visibles en el blog')
+                ->descriptionIcon(Heroicon::GlobeAlt)
+                ->color('primary')
+                ->icon(Heroicon::OutlinedNewspaper),
+            Stat::make('Artículos en borrador', $kpis['draft_articles'])
+                ->description($kpis['draft_articles'] > 0 ? 'Pendientes de publicar' : 'Nada pendiente')
+                ->descriptionIcon(Heroicon::PencilSquare)
+                ->color($kpis['draft_articles'] > 0 ? 'warning' : 'gray')
+                ->icon(Heroicon::OutlinedPencilSquare),
         ];
     }
 }

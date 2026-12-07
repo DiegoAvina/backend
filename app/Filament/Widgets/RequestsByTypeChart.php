@@ -12,7 +12,9 @@ class RequestsByTypeChart extends ChartWidget
 
     protected ?string $heading = 'Solicitudes por categoría';
 
-    protected ?string $maxHeight = '240px';
+    protected ?string $description = 'Total histórico por tipo de formulario';
+
+    protected ?string $maxHeight = '260px';
 
     public static function canView(): bool
     {
@@ -29,8 +31,20 @@ class RequestsByTypeChart extends ChartWidget
         $totals = app(DashboardMetrics::class)->requestsByType();
 
         return [
-            'datasets' => [['label' => 'Solicitudes', 'data' => array_values($totals)]],
+            'datasets' => [[
+                'label' => 'Solicitudes',
+                'data' => array_values($totals),
+                'backgroundColor' => ChartStyles::palette(count($totals)),
+                'borderRadius' => 8,
+                'borderSkipped' => false,
+                'maxBarThickness' => 44,
+            ]],
             'labels' => array_keys($totals),
         ];
+    }
+
+    protected function getOptions(): array
+    {
+        return ChartStyles::cartesian();
     }
 }

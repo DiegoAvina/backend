@@ -12,7 +12,9 @@ class LeadSourcesChart extends ChartWidget
 
     protected ?string $heading = 'Fuentes de captación';
 
-    protected ?string $maxHeight = '240px';
+    protected ?string $description = 'Origen de cada prospecto';
+
+    protected ?string $maxHeight = '260px';
 
     public static function canView(): bool
     {
@@ -21,7 +23,7 @@ class LeadSourcesChart extends ChartWidget
 
     protected function getType(): string
     {
-        return 'pie';
+        return 'doughnut';
     }
 
     protected function getData(): array
@@ -29,12 +31,13 @@ class LeadSourcesChart extends ChartWidget
         $sources = app(DashboardMetrics::class)->leadSources();
 
         return [
-            'datasets' => [[
-                'label' => 'Prospectos',
-                'data' => array_values($sources),
-                'backgroundColor' => ['#9CA3AF', '#36A9E1', '#176B9B', '#F59E0B', '#16A34A'],
-            ]],
+            'datasets' => [ChartStyles::doughnutDataset('Prospectos', array_values($sources))],
             'labels' => array_keys($sources),
         ];
+    }
+
+    protected function getOptions(): array
+    {
+        return ChartStyles::doughnut();
     }
 }

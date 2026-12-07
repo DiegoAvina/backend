@@ -17,7 +17,7 @@ class LeadsPerMonthChart extends ChartWidget
 
     protected int|string|array $columnSpan = 'full';
 
-    protected ?string $maxHeight = '260px';
+    protected ?string $maxHeight = '280px';
 
     public static function canView(): bool
     {
@@ -38,11 +38,28 @@ class LeadsPerMonthChart extends ChartWidget
                 'label' => 'Prospectos',
                 'data' => array_values($series),
                 'fill' => true,
+                'tension' => 0.4,
+                'borderWidth' => 2.5,
+                'borderColor' => ChartStyles::PALETTE[0],
+                'backgroundColor' => 'rgba(23, 107, 155, 0.12)',
+                'pointRadius' => 0,
+                'pointHoverRadius' => 6,
+                'pointHoverBorderWidth' => 3,
+                'pointHoverBackgroundColor' => '#ffffff',
+                'pointHoverBorderColor' => ChartStyles::PALETTE[0],
             ]],
             'labels' => array_map(
                 fn (string $month): string => CarbonImmutable::createFromFormat('Y-m', $month)->locale('es')->isoFormat('MMM YY'),
                 array_keys($series),
             ),
+        ];
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            ...ChartStyles::cartesian(),
+            'interaction' => ['mode' => 'index', 'intersect' => false],
         ];
     }
 }

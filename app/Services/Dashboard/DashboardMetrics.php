@@ -74,6 +74,17 @@ class DashboardMetrics
      */
     public function leadsPerMonth(int $months = 12): array
     {
+        return $this->monthlySeries(Lead::class, $months);
+    }
+
+    /**
+     * Registros creados por mes (últimos N meses, incluido el actual).
+     *
+     * @param  class-string<Model>  $model
+     * @return array<string, int> 'YYYY-MM' => total
+     */
+    public function monthlySeries(string $model, int $months = 12): array
+    {
         $start = CarbonImmutable::now()->startOfMonth()->subMonths($months - 1);
 
         $series = [];
@@ -81,7 +92,7 @@ class DashboardMetrics
             $series[$start->addMonths($i)->format('Y-m')] = 0;
         }
 
-        Lead::query()
+        $model::query()
             ->where('created_at', '>=', $start)
             ->pluck('created_at')
             ->each(function ($createdAt) use (&$series): void {

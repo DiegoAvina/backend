@@ -46,7 +46,7 @@ class ManageSettings extends Page
     /**
      * Zona horaria en la que el equipo captura fechas; se guardan en UTC.
      */
-    private const string ADMIN_TIMEZONE = 'America/Mexico_City';
+    public const string ADMIN_TIMEZONE = 'America/Mexico_City';
 
     /**
      * @var array<string, mixed>|null
@@ -109,6 +109,9 @@ class ManageSettings extends Page
         );
 
         $changed = $settings->update($state);
+
+        // La tarjeta de modo del sitio vive en el sidebar.
+        $this->dispatch('refresh-sidebar');
 
         Notification::make()
             ->success()

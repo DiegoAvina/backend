@@ -12,7 +12,9 @@ class LeadStatusChart extends ChartWidget
 
     protected ?string $heading = 'Distribución de estados';
 
-    protected ?string $maxHeight = '240px';
+    protected ?string $description = 'Prospectos por etapa del embudo';
+
+    protected ?string $maxHeight = '260px';
 
     public static function canView(): bool
     {
@@ -29,12 +31,13 @@ class LeadStatusChart extends ChartWidget
         $distribution = app(DashboardMetrics::class)->leadStatusDistribution();
 
         return [
-            'datasets' => [[
-                'label' => 'Prospectos',
-                'data' => array_values($distribution),
-                'backgroundColor' => ['#36A9E1', '#F59E0B', '#176B9B', '#16A34A', '#9CA3AF'],
-            ]],
+            'datasets' => [ChartStyles::doughnutDataset('Prospectos', array_values($distribution))],
             'labels' => array_keys($distribution),
         ];
+    }
+
+    protected function getOptions(): array
+    {
+        return ChartStyles::doughnut();
     }
 }
