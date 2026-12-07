@@ -1,9 +1,15 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Api\V1\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Api\V1\Admin\CommercialController as AdminCommercialController;
+use App\Http\Controllers\Api\V1\Admin\ContentController as AdminContentController;
 use App\Http\Controllers\Api\V1\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Api\V1\Admin\LeadController as AdminLeadController;
+use App\Http\Controllers\Api\V1\Admin\RoleController as AdminRoleController;
+use App\Http\Controllers\Api\V1\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Api\V1\Admin\SiteModeController as AdminSiteModeController;
+use App\Http\Controllers\Api\V1\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\V1\ArticleController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\ContactMessageController;
@@ -16,6 +22,8 @@ use App\Http\Controllers\Api\V1\QuoteRequestController;
 use App\Http\Controllers\Api\V1\ServiceController;
 use App\Http\Controllers\Api\V1\SettingController;
 use App\Http\Controllers\Api\V1\SolutionController;
+use App\Services\Admin\CommercialRegistry;
+use App\Services\Admin\ContentRegistry;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -76,6 +84,46 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('leads/{lead}/notes', [AdminLeadController::class, 'storeNote'])->whereNumber('lead')->name('leads.notes.store');
 
             Route::patch('site-mode', [AdminSiteModeController::class, 'update'])->name('site-mode.update');
+
+            // Solicitudes comerciales (y responsable de prospectos).
+            Route::get('commercial', [AdminCommercialController::class, 'summary'])->name('commercial.summary');
+            Route::get('commercial/assignees', [AdminCommercialController::class, 'assignees'])->name('commercial.assignees');
+            Route::prefix('commercial/{type}')->whereIn('type', CommercialRegistry::TYPES)->name('commercial.')->group(function (): void {
+                Route::get('/', [AdminCommercialController::class, 'index'])->name('index');
+                Route::get('{id}', [AdminCommercialController::class, 'show'])->whereNumber('id')->name('show');
+                Route::patch('{id}/status', [AdminCommercialController::class, 'updateStatus'])->whereNumber('id')->name('status');
+                Route::post('{id}/notes', [AdminCommercialController::class, 'storeNote'])->whereNumber('id')->name('notes.store');
+                Route::patch('{id}/assignee', [AdminCommercialController::class, 'assign'])->whereNumber('id')->name('assign');
+            });
+
+            // Contenido público.
+            Route::get('content', [AdminContentController::class, 'types'])->name('content.types');
+            Route::prefix('content/{type}')->whereIn('type', ContentRegistry::TYPES)->name('content.')->group(function (): void {
+                Route::get('/', [AdminContentController::class, 'index'])->name('index');
+                Route::get('schema', [AdminContentController::class, 'schema'])->name('schema');
+                Route::post('/', [AdminContentController::class, 'store'])->name('store');
+                Route::get('{id}', [AdminContentController::class, 'show'])->whereNumber('id')->name('show');
+                Route::patch('{id}', [AdminContentController::class, 'update'])->whereNumber('id')->name('update');
+                Route::delete('{id}', [AdminContentController::class, 'destroy'])->whereNumber('id')->name('destroy');
+                Route::post('{id}/publish', [AdminContentController::class, 'publish'])->whereNumber('id')->name('publish');
+                Route::post('{id}/unpublish', [AdminContentController::class, 'unpublish'])->whereNumber('id')->name('unpublish');
+                Route::post('{id}/image', [AdminContentController::class, 'uploadImage'])->whereNumber('id')->name('image');
+            });
+
+            // Administración.
+            Route::get('settings', [AdminSettingsController::class, 'show'])->name('settings.show');
+            Route::patch('settings', [AdminSettingsController::class, 'update'])->name('settings.update');
+            Route::post('settings/{key}/image', [AdminSettingsController::class, 'uploadImage'])->name('settings.image');
+
+            Route::get('users', [AdminUserController::class, 'index'])->name('users.index');
+            Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
+            Route::patch('users/{user}', [AdminUserController::class, 'update'])->whereNumber('user')->name('users.update');
+
+            Route::get('roles', [AdminRoleController::class, 'index'])->name('roles.index');
+            Route::get('roles/{role}', [AdminRoleController::class, 'show'])->whereNumber('role')->name('roles.show');
+            Route::patch('roles/{role}', [AdminRoleController::class, 'update'])->whereNumber('role')->name('roles.update');
+
+            Route::get('audit-logs', [AdminAuditLogController::class, 'index'])->name('audit-logs.index');
         });
     });
 });

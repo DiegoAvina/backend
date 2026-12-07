@@ -23,6 +23,19 @@ class AdminUserResource extends JsonResource
         'leads.update',
         'notes.create',
         'settings.manage',
+        'users.manage',
+        'roles.manage',
+        'audit.view',
+        'quote_requests.view',
+        'demo_requests.view',
+        'diagnostic_requests.view',
+        'contact_messages.view',
+        'products.view',
+        'services.view',
+        'solutions.view',
+        'industries.view',
+        'categories.view',
+        'articles.view',
     ];
 
     /**

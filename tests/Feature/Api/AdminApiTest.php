@@ -84,7 +84,10 @@ describe('authentication', function () {
         $this->getJson('/api/v1/admin/me')
             ->assertOk()
             ->assertJsonPath('data.role.label', 'Editor')
-            ->assertJsonPath('data.permissions', ['dashboard.content']);
+            ->assertJsonPath('data.permissions', [
+                'dashboard.content', 'products.view', 'services.view', 'solutions.view',
+                'industries.view', 'categories.view', 'articles.view',
+            ]);
     });
 });
 
@@ -153,7 +156,8 @@ describe('leads', function () {
         $this->getJson("/api/v1/admin/leads/{$lead->id}")
             ->assertOk()
             ->assertJsonPath('data.requests.0.type', 'Cotización')
-            ->assertJsonPath('data.abilities', ['change_status' => false, 'add_note' => false]);
+            ->assertJsonPath('data.requests.0.type_key', 'quotes')
+            ->assertJsonPath('data.abilities', ['change_status' => false, 'add_note' => false, 'assign' => false]);
     });
 
     it('changes the status and records it in the history', function () {
